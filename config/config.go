@@ -3,6 +3,8 @@ package config
 import (
 	"os"
 	"strings"
+
+	"github.com/joho/godotenv"
 )
 
 const (
@@ -12,6 +14,8 @@ const (
 	LogLevelError = 3
 	LogLevelFatal = 4
 )
+
+var _ = godotenv.Load()
 
 // Config config (lol)
 
