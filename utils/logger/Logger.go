@@ -29,59 +29,74 @@ func color(color string, message string) string {
 func Debug(message string) {
 	if config.LogLevel <= config.LogLevelDebug {
 		stdoutLog.Output(2, "["+color(green, "DEBUG")+"]"+message)
+		emitOtelLog("DEBUG", message)
 	}
 }
 
 func Debugf(message string, args ...any) {
 	if config.LogLevel <= config.LogLevelDebug {
-		stdoutLog.Output(2, fmt.Sprintf("["+color(green, "DEBUG")+"] "+message, args...))
+		message = fmt.Sprintf(message, args...)
+		stdoutLog.Output(2, "["+color(green, "DEBUG")+"]"+message)
+		emitOtelLog("DEBUG", message)
 	}
 }
 
 func Info(message string) {
 	if config.LogLevel <= config.LogLevelInfo {
 		stdoutLog.Output(2, "["+color(cyan, "INFO")+" ] "+message)
+		emitOtelLog("INFO", message)
 	}
 }
 
 func Infof(message string, args ...any) {
 	if config.LogLevel <= config.LogLevelInfo {
-		stdoutLog.Output(2, fmt.Sprintf("["+color(cyan, "INFO")+" ] "+message, args...))
+		message = fmt.Sprintf(message, args...)
+		stdoutLog.Output(2, "["+color(cyan, "INFO")+" ] "+message)
+		emitOtelLog("INFO", message)
 	}
 }
 
 func Warn(message string) {
 	if config.LogLevel <= config.LogLevelWarn {
 		stdoutLog.Output(2, "["+color(yellow, "WARN")+" ] "+message)
+		emitOtelLog("WARN", message)
 	}
 }
 
 func Warnf(message string, args ...any) {
 	if config.LogLevel <= config.LogLevelWarn {
-		stdoutLog.Output(2, fmt.Sprintf("["+color(yellow, "WARN")+" ] "+message, args...))
+		message = fmt.Sprintf(message, args...)
+		stdoutLog.Output(2, "["+color(yellow, "WARN")+" ] "+message)
+		emitOtelLog("WARN", message)
 	}
 }
 
 func Error(message string) {
 	if config.LogLevel <= config.LogLevelError {
 		stderrLog.Output(2, "["+color(red, "ERROR")+"] "+message)
+		emitOtelLog("ERROR", message)
 	}
 }
 
 func Errorf(message string, args ...any) {
 	if config.LogLevel <= config.LogLevelError {
-		stderrLog.Output(2, fmt.Sprintf("["+color(red, "ERROR")+"] "+message, args...))
+		message = fmt.Sprintf(message, args...)
+		stderrLog.Output(2, "["+color(red, "ERROR")+"] "+message)
+		emitOtelLog("ERROR", message)
 	}
 }
 
 func Fatal(message string) {
 	if config.LogLevel <= config.LogLevelError {
 		stderrLog.Output(2, "["+color(red, "FATAL")+"] "+message)
+		emitOtelLog("FATAL", message)
 	}
 }
 
 func Fatalf(message string, args ...any) {
 	if config.LogLevel <= config.LogLevelError {
-		stderrLog.Output(2, fmt.Sprintf("["+color(red, "FATAL")+"] "+message, args...))
+		message = fmt.Sprintf(message, args...)
+		stderrLog.Output(2, "["+color(red, "FATAL")+"] "+message)
+		emitOtelLog("FATAL", message)
 	}
 }

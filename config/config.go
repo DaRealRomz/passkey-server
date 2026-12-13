@@ -24,6 +24,7 @@ var ConfigName = thisOrThat(os.Getenv("CONFIG_NAME"), "DEFAULT-NO-CONFIG")
 // Logging config
 
 var LogLevel = getLogLevel(os.Getenv("LOG_LEVEL"))
+var OtlpLogEndpoint = os.Getenv("OTLP_LOG_ENDPOINT")
 
 // Web server config
 

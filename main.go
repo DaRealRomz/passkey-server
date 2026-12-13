@@ -16,6 +16,8 @@ import (
 )
 
 func main() {
+	defer logger.ShutdownOtelLogger()
+
 	router := http.NewServeMux()
 
 	logger.Infof("Loaded config `%s`", config.ConfigName)
