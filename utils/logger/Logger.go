@@ -28,8 +28,7 @@ func color(color string, message string) string {
 
 func Debug(message string) {
 	if config.LogLevel <= config.LogLevelDebug {
-		stdoutLog.Output(1, "["+color(green, "DEBUG")+"]"+message)
-
+		stdoutLog.Output(2, "["+color(green, "DEBUG")+"]"+message)
 	}
 }
 
@@ -41,7 +40,7 @@ func Debugf(message string, args ...any) {
 
 func Info(message string) {
 	if config.LogLevel <= config.LogLevelInfo {
-		stdoutLog.Output(1, "["+color(cyan, "INFO")+" ] "+message)
+		stdoutLog.Output(2, "["+color(cyan, "INFO")+" ] "+message)
 	}
 }
 
@@ -53,7 +52,7 @@ func Infof(message string, args ...any) {
 
 func Warn(message string) {
 	if config.LogLevel <= config.LogLevelWarn {
-		stdoutLog.Output(1, "["+color(yellow, "WARN")+" ] "+message)
+		stdoutLog.Output(2, "["+color(yellow, "WARN")+" ] "+message)
 	}
 }
 
@@ -65,7 +64,7 @@ func Warnf(message string, args ...any) {
 
 func Error(message string) {
 	if config.LogLevel <= config.LogLevelError {
-		stderrLog.Output(1, "["+color(red, "ERROR")+"] "+message)
+		stderrLog.Output(2, "["+color(red, "ERROR")+"] "+message)
 	}
 }
 
@@ -77,7 +76,7 @@ func Errorf(message string, args ...any) {
 
 func Fatal(message string) {
 	if config.LogLevel <= config.LogLevelError {
-		stderrLog.Output(1, "["+color(red, "FATAL")+"] "+message)
+		stderrLog.Output(2, "["+color(red, "FATAL")+"] "+message)
 	}
 }
 
